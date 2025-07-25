@@ -53,7 +53,7 @@ const CTHome: React.FC = () => {
           setSearchResults(results)
 
           if (results.length === 0) {
-            setWarning("Oops! we might have missed out on this one. Dont worry, we will update it soon.")
+            setWarning("Oops! we might have missed out on this one. Don't worry, we will update it soon.")
           }
 
           const newSearchState = { year, degree, specialisation, subject, elective, results, resourceType }
@@ -104,10 +104,6 @@ const CTHome: React.FC = () => {
         searchState: { year, degree, specialisation, subject, elective, results: searchResults, resourceType },
       },
     })
-  }
-
-  const handleNavigateToSemPapers = () => {
-    navigate("/ct-home", { state: { resourceType: "Sem Paper" } })
   }
 
   const Thumbnail: React.FC<{ resource: any }> = ({ resource }) => {
@@ -191,28 +187,9 @@ const CTHome: React.FC = () => {
                 </div>
               </div>
             ) : searchResults.length === 0 ? (
-              <>
-                <div className="alert alert-primary mt-4" role="alert">
-                  <i className="bi bi-info-circle-fill me-2"></i> Get started by searching
-                </div>
-                <div className="alert alert-danger alert-dismissible fade show mt-3" role="alert">
-                  <div className="d-flex">
-                    <div className="flex-shrink-0">
-                      <i className="bi bi-journal-text fs-3"></i>
-                    </div>
-                    <div className="flex-grow-1 ms-3">
-                      <h4 className="alert-heading">Semester Exams Are Coming Soon!</h4>
-                      <p>
-                        Check previous year semester papers for better preparation and improve your chances of success.
-                      </p>
-                      <hr />
-                      <button onClick={handleNavigateToSemPapers} className="btn btn-dark">
-                        Check Sem Papers
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </>
+              <div className="alert alert-primary mt-4" role="alert">
+                <i className="bi bi-info-circle-fill me-2"></i> Get started by searching
+              </div>
             ) : (
               <div className="row mt-4">
                 {searchResults.map((resource, index) => (
