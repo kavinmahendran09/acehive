@@ -76,6 +76,7 @@ const Footer: React.FC = () => {
     <footer className="py-5 bg-dark text-white">
       <div className="container">
         <div className="row">
+          {/* Resources */}
           <div className="col-6 col-md-2 mb-3">
             <h5>Resources</h5>
             <ul className="nav flex-column">
@@ -91,6 +92,7 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
+          {/* Support & Help */}
           <div className="col-6 col-md-2 mb-3">
             <h5>Support & Help</h5>
             <ul className="nav flex-column">
@@ -114,7 +116,8 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          <div className="col-6 col-md-2 mb-3">
+          {/* Privacy & Terms */}
+          <div className="col-6 col-md-3 mb-3">
             <h5>Privacy & Terms</h5>
             <ul className="nav flex-column">
               <li className="nav-item mb-2">
@@ -122,10 +125,26 @@ const Footer: React.FC = () => {
                   Privacy Policy
                 </Link>
               </li>
+              <li className="nav-item mb-2">
+                <a href="https://merchant.razorpay.com/policy/R3C1srjIO90qcO/terms" target="_blank" rel="noopener noreferrer" className="nav-link p-0 text-white">
+                  Terms & Conditions
+                </a>
+              </li>
+              <li className="nav-item mb-2">
+                <a href="https://merchant.razorpay.com/policy/R3C1srjIO90qcO/refund" target="_blank" rel="noopener noreferrer" className="nav-link p-0 text-white">
+                  Cancellation & Refund Policy
+                </a>
+              </li>
+              <li className="nav-item mb-2">
+                <a href="https://merchant.razorpay.com/policy/R3C1srjIO90qcO/shipping" target="_blank" rel="noopener noreferrer" className="nav-link p-0 text-white">
+                  Shipping & Delivery Policy
+                </a>
+              </li>
             </ul>
           </div>
 
-          <div className="col-md-5 offset-md-1 mb-3">
+          {/* Collaborations Form */}
+          <div className="col-md-5 offset-md-0 mb-3">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -133,7 +152,7 @@ const Footer: React.FC = () => {
               }}
             >
               <h5>Want to Collaborate or Promote with Us?</h5>
-              <p>Interested in promotions, or collaborations?, let's connect!</p>
+              <p>Interested in promotions, or collaborations? Let's connect!</p>
               <div className="d-flex flex-column flex-sm-row w-100 gap-2">
                 <label htmlFor="newsletter1" className="visually-hidden">Email address</label>
                 <input
@@ -161,6 +180,7 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* Footer Bottom */}
         <div className="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
           <p>&copy; 2025 Acehive</p>
         </div>
