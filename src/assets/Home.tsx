@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import { FaBook, FaClipboard, FaFolderOpen, FaTable } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import supabase from './supabaseClient';
 
 const Home: React.FC = () => {
@@ -11,6 +11,16 @@ const Home: React.FC = () => {
   const [submissionStatus, setSubmissionStatus] = useState<string | null>(null);
   const [alertType, setAlertType] = useState<'success' | 'danger' | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const { hash } = useLocation();
+
+  // Support links like /#feedback ("Request a paper" on the resources page).
+  useEffect(() => {
+    if (!hash) return;
+    const t = window.setTimeout(() => {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+    return () => window.clearTimeout(t);
+  }, [hash]);
 
   const handleGetStarted = () => {
     const resourceSection = document.getElementById('resource-section');
@@ -201,7 +211,7 @@ const Home: React.FC = () => {
               </div>
               <h5 className="card-title mt-4" style={{ fontSize: '1.5rem', color: '#444', fontWeight: 'bold' }}>CT Papers</h5>
               <p className="card-text mb-4" style={{ color: '#777' }}>Find all your Cycle Test papers sorted by subject and year.</p>
-              <Link to="/ct-home" className="btn btn-dark">Explore CT Papers</Link>
+              <Link to="/resources" className="btn btn-dark">Explore CT Papers</Link>
             </div>
           </div>
         </div>
@@ -216,7 +226,7 @@ const Home: React.FC = () => {
               </div>
               <h5 className="card-title mt-4" style={{ fontSize: '1.5rem', color: '#444', fontWeight: 'bold' }}>Sem Papers</h5>
               <p className="card-text mb-4" style={{ color: '#777' }}>Access all Semester papers and exams from previous years.</p>
-              <Link to="/ct-home" className="btn btn-dark" state={{ resourceType: "Sem Paper" }}>Explore Sem Papers</Link>
+              <Link to="/resources?type=sem" className="btn btn-dark">Explore Sem Papers</Link>
             </div>
           </div>
         </div>
@@ -231,7 +241,7 @@ const Home: React.FC = () => {
               </div>
               <h5 className="card-title mt-4" style={{ fontSize: '1.5rem', color: '#444', fontWeight: 'bold' }}>Study Materials</h5>
               <p className="card-text mb-4" style={{ color: '#777' }}>Browse all study materials and resources for exam preparation.</p>
-              <Link to="/ct-home" className="btn btn-dark" state={{ resourceType: "Study Material" }}>Explore Study Materials</Link>
+              <Link to="/resources?type=notes" className="btn btn-dark">Explore Study Materials</Link>
             </div>
           </div>
         </div>
@@ -262,7 +272,7 @@ const Home: React.FC = () => {
           <p className="text-body-secondary">
             Discover the powerful features of Acehive that help students efficiently access and organize university resources, including Cycle Test papers, Semester papers, and study materials.
           </p>
-          <Link to="/ct-home" className="btn btn-dark">Get Started</Link>
+          <Link to="/resources" className="btn btn-dark">Get Started</Link>
         </div>
 
         <div className="col">
@@ -313,7 +323,7 @@ const Home: React.FC = () => {
 
 
     {/* Feedback Form Section */}
-    <section className="container px-3 px-md-5 py-5">
+    <section className="container px-3 px-md-5 py-5" id="feedback" style={{ scrollMarginTop: "1rem" }}>
         <div className="row align-items-center g-lg-5 py-5">
           <div className="col-lg-7 text-center text-lg-start">
             <h1 className="display-4 fw-bold lh-1 text-body-emphasis mb-3">We Value Your Feedback</h1>

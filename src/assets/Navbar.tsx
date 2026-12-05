@@ -1,9 +1,9 @@
 import React from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { RESOURCE_TYPES, searchUrl } from "./resources/catalog";
 
 const Navbar: React.FC = () => {
   const location = useLocation();
-  const navigate = useNavigate();
 
 
   const isHomeActive = location.pathname === "/";
@@ -12,30 +12,13 @@ const Navbar: React.FC = () => {
 
 
   const isResourcesActive =
+    location.pathname === "/resources" ||
     location.pathname === "/ct-home" ||
     location.pathname === "/resource-view" ||
     location.pathname === "/sem-papers" ||
     location.pathname === "/study-materials";
 
 
-  const handleNavigate = (resourceType: string) => {
-    let mappedResourceType;
-    switch (resourceType) {
-      case "CT Papers":
-        mappedResourceType = "CT Paper";
-        break;
-      case "Sem Papers":
-        mappedResourceType = "Sem Paper";
-        break;
-      case "Study Materials":
-        mappedResourceType = "Study Material";
-        break;
-      default:
-        mappedResourceType = "CT Paper";
-    }
-
-    navigate("/ct-home", { state: { resourceType: mappedResourceType } });
-  };
 
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
@@ -90,30 +73,14 @@ const Navbar: React.FC = () => {
                 Resources
               </button>
               <ul className="dropdown-menu">
-                <li>
-                  <button
-                    className="dropdown-item"
-                    onClick={() => handleNavigate("CT Papers")}
-                  >
-                    CT Papers
-                  </button>
-                </li>
-                <li>
-                  <button
-                    className="dropdown-item"
-                    onClick={() => handleNavigate("Sem Papers")}
-                  >
-                    Sem Papers
-                  </button>
-                </li>
-                <li>
-                  <button
-                    className="dropdown-item"
-                    onClick={() => handleNavigate("Study Materials")}
-                  >
-                    Study Materials
-                  </button>
-                </li>
+                {RESOURCE_TYPES.map((t) => (
+                  <li key={t.slug}>
+                    <Link className="dropdown-item" to={searchUrl({ type: t.slug })}>
+                      <t.Icon className="me-2" aria-hidden="true" />
+                      {t.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </li>
 

@@ -1,8 +1,8 @@
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import Home from './assets/Home';
-import CTHome from './assets/CTHome';
-import ResourceView from './assets/ResourceView';
+import ResourceSearch from './assets/resources/ResourceSearch';
+import ResourceDetail from './assets/resources/ResourceDetail';
 import AdminLogin from './assets/AdminLogin';
 import AdminDashboard from './assets/AdminDashboard';
 import About from './assets/About';
@@ -42,8 +42,9 @@ function App() {
       <Routes>
         {/* Public Routes */}
         <Route path="/" element={<Home />} />
-        <Route path="/ct-home" element={<CTHome />} />
-        <Route path="/resource-view" element={<ResourceView />} />
+        <Route path="/resources" element={<ResourceSearch />} />
+        <Route path="/ct-home" element={<ResourceSearch />} /> {/* legacy URL */}
+        <Route path="/resource-view" element={<ResourceDetail />} />
         <Route path="/about" element={<About />} />
         <Route path="/PrivacyPolicy" element={<PrivacyPolicy />} /> {/* Updated path to lowercase */}
         <Route path="/ranking-matrix" element={<RankingMatrix />} />
