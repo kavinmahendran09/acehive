@@ -81,13 +81,13 @@ const Footer: React.FC = () => {
             <h5>Resources</h5>
             <ul className="nav flex-column">
               <li className="nav-item mb-2">
-                <Link to="/ct-home" className="nav-link p-0 text-white" state={{ resourceType: "CT Paper" }}>CT Papers</Link>
+                <Link to="/resources" className="nav-link p-0 text-white">CT Papers</Link>
               </li>
               <li className="nav-item mb-2">
-                <Link to="/ct-home" className="nav-link p-0 text-white" state={{ resourceType: "Sem Paper" }}>Semester Papers</Link>
+                <Link to="/resources?type=sem" className="nav-link p-0 text-white">Semester Papers</Link>
               </li>
               <li className="nav-item mb-2">
-                <Link to="/ct-home" className="nav-link p-0 text-white" state={{ resourceType: "Study Materials" }}>Study Materials</Link>
+                <Link to="/resources?type=notes" className="nav-link p-0 text-white">Study Materials</Link>
               </li>
             </ul>
           </div>

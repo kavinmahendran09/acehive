@@ -17,7 +17,8 @@ export default supabase;
 export const fetchResources = async (
   filters: any,
   resourceType: string,
-  maxRetries = 3
+  maxRetries = 3,
+  throwOnError = false
 ) => {
   const buildQuery = () => {
     let query = supabase.from('resources').select('*');
@@ -103,6 +104,7 @@ export const fetchResources = async (
           error: error instanceof Error ? error.message : String(error)
         });
 
+        if (throwOnError) throw error;
         return [];
       }
 
